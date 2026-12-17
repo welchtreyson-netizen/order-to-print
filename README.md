@@ -1,5 +1,9 @@
 # Order to Print
 
+[Try the interactive demo](https://treysonwelch.com/demos/order-to-print/) · [All demos](https://treysonwelch.com/demos/)
+
+> Independent portfolio project with synthetic data. Use fictional orders only. The demo exports SVG files without sending jobs to a printer. AI extraction requires a local installation. Hosted changes stay in memory and reset on reload.
+
 Turn a roster or a short order note into editable event badges, review each proof, then download cut-marked SVG sheets.
 
 A change as small as adding a second copy can put a badge on a different page. A misspelled name can spoil every copy. Order to Print keeps the order, proof and quantity together until a person approves them. The same renderer produces the proof and the artwork on the sheet.
@@ -109,3 +113,14 @@ The first command exercises imports, structured extraction, XML escaping, physic
 ## Limits and next steps
 
 This version supports one badge design, five palettes and a Latin font subset. It produces RGB SVGs without bleed, color profiles or printer-specific calibration. A practical next step is a printable scale check. Additional script support would need font fallback and shaping tests. Persistent batches would need explicit storage, retention and access controls.
+
+## Build the hosted demo
+
+After installing dependencies and Playwright Chromium, run these commands from the project root.
+
+```sh
+npm run build:demo
+npm run test:demo
+```
+
+Serve the contents of `showcase/` from a static HTTP server. Vite bundles the CSV parser, proof fonts, layout engine and renderer. The browser keeps the order queue in memory. Dependency notices are included in `third-party.txt`. The browser test exercises the build under a nested URL and checks for unexpected network requests. Use fictional examples only. Files you download remain on your device after a reset.

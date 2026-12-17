@@ -53,9 +53,8 @@ export function ResetDialog({ batch, close, load }: Props) {
   return (
     <Dialog title="Manage batch" close={close}>
       <p>
-        Orders live in memory until the server stops. Both actions below replace
-        the entire batch and discard edits in all tabs. Download any finished
-        sheets first.
+        Both actions replace the current batch and discard edits. Download any
+        finished sheets first.
       </p>
       {message && (
         <p role="alert" className="error">
@@ -121,10 +120,10 @@ export function ImportDialog({ batch, close, load }: Props) {
           <p>
             Choose a file or paste up to 50 rows. Use the headers and values in
             the{" "}
-            <a href="/example.csv" download>
+            <a href="./example.csv" download>
               example CSV
             </a>
-            . Orders clear when the server stops.
+            . Use only fictional orders.
           </p>
           <input
             type="file"
@@ -153,9 +152,9 @@ export function ImportDialog({ batch, close, load }: Props) {
         </p>
       ) : (
         <p>
-          Local AI is off. Start a local model server and set{" "}
-          <code>LOCAL_MODEL</code> as described in the README. CSV import works
-          without a model.
+          AI extraction is available in the local installation. Start a local
+          model server and set <code>LOCAL_MODEL</code> as described in the
+          README. CSV import works without a model.
         </p>
       )}
       {(mode === "csv" || batch.ai) && (

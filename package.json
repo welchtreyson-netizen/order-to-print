@@ -11,7 +11,9 @@
     "build": "tsc --noEmit && vite build",
     "test": "node --test tests/*.test.ts",
     "test:e2e": "playwright test",
-    "format": "prettier --write src server shared tests *.ts *.html"
+    "format": "prettier --write src server shared tests *.ts *.html",
+    "build:demo": "tsc --noEmit && vite build --mode demo && node scripts/notices.js",
+    "test:demo": "node scripts/verify-demo.js"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",

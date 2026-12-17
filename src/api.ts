@@ -3,6 +3,8 @@ export async function api<T = Batch>(
   path: string,
   payload?: unknown,
 ): Promise<T> {
+  if (import.meta.env.MODE === "demo")
+    return (await import("./demo.ts")).simulate(path, payload) as T;
   const response = await fetch(
     "/api/" + path,
     payload === undefined

@@ -1,5 +1,6 @@
 node_modules/
 dist/
+showcase/
 .env*
 !.env.example
 *.db*

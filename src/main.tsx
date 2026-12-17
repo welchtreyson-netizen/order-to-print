@@ -619,4 +619,17 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(
+  <>
+    {import.meta.env.MODE === "demo" && (
+      <div className="demo-notice">
+        <a href="/demos/">← All demos</a>
+        <span>Interactive demo · Fictional data · Changes reset on reload</span>
+        <a href="https://github.com/welchtreyson-netizen/order-to-print">
+          Source ↗
+        </a>
+      </div>
+    )}
+    <App />
+  </>,
+);
