@@ -1,0 +1,36 @@
+{
+  "name": "order-to-print",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "npm run build && node --env-file-if-exists=.env server/index.ts",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --test tests/*.test.ts",
+    "test:e2e": "playwright test",
+    "format": "prettier --write src server shared tests *.ts *.html"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource/dm-sans": "5.3.1",
+    "@phosphor-icons/react": "2.1.10",
+    "csv-parse": "7.0.3",
+    "opentype.js": "2.0.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "24.19.5",
+    "@types/opentype.js": "1.3.10",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "prettier": "3.10.3",
+    "typescript": "7.0.2",
+    "vite": "8.4.4"
+  }
+}

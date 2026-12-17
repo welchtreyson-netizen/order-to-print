@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env*
+!.env.example
+*.db*
+*.sqlite*
+*.log
+*.gguf
+*.pem
+*.key
+*.tsbuildinfo
+output/
+test-results/
+playwright-report/
+.DS_Store
